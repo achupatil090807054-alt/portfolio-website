@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANTARDRISHTI - Submit Complaint</title>
+
+```
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+```
+
+</head>
+
+<body>
+
+```
+<div class="complaint-container">
+
+    <h1>Submit Your Complaint</h1>
+
+    <p>Share your problem with us. Our AI will analyse it.</p>
+
+    <form action="/submit_complaint" method="POST">
+
+        <label>Student Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Complaint Category</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Education">Education</option>
+            <option value="Infrastructure">Infrastructure</option>
+            <option value="Technology">Technology</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Describe Your Problem</label>
+        <textarea name="complaint" rows="5"
+            placeholder="Write your complaint here..." required></textarea>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+</div>
+```
+
+</body>
+</html>

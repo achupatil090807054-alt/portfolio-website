@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Complaint - ANTARDRISHTI AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="complaint-container">
+
+        <h1>🔍 Track Your Complaint</h1>
+
+        <p>Enter your Complaint ID to check the current status.</p>
+
+        <form action="/track_complaint" method="POST">
+
+            <label>Complaint ID</label>
+
+            <input
+                type="number"
+                name="complaint_id"
+                placeholder="Enter Complaint ID"
+                required
+                min="1"
+            >
+
+            <button type="submit">Track Complaint</button>
+
+        </form>
+
+        {% if complaint is defined %}
+
+            {% if complaint %}
+
+                <div class="insight-card">
+
+                    <h2>Complaint Details</h2>
+
+                    <p><b>Complaint ID:</b> {{ complaint['id'] }}</p>
+
+                    <p><b>Category:</b> {{ complaint['category'] }}</p>
+
+                    <p><b>Complaint:</b> {{ complaint['complaint'] }}</p>
+
+                    <p><b>Priority:</b> {{ complaint['priority'] }}</p>
+
+                    <h3>Current Status:</h3>
+
+                    <h2>{{ complaint['status'] }}</h2>
+
+                </div>
+
+            {% else %}
+
+                <p>❌ No complaint found with this ID.</p>
+
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

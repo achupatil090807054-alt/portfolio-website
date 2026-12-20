@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>ANTARDRISHTI AI Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+```
+
+</head>
+
+<body>
+
+```
+<div class="dashboard-container">
+
+    <h1>ANTARDRISHTI AI Dashboard</h1>
+
+    <p class="dashboard-subtitle">
+        AI-Powered Student Complaint Analysis System
+    </p>
+
+    <!-- Statistics Cards -->
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Complaints</h3>
+            <p>{{ total_complaints }}</p>
+        </div>
+
+        <div class="stat-card high">
+            <h3>High Priority</h3>
+            <p>{{ high_count }}</p>
+        </div>
+
+        <div class="stat-card medium">
+            <h3>Medium Priority</h3>
+            <p>{{ medium_count }}</p>
+        </div>
+
+        <div class="stat-card low">
+            <h3>Low Priority</h3>
+            <p>{{ low_count }}</p>
+        </div>
+
+    </div>
+
+    <!-- Priority Distribution Chart -->
+
+    <div class="ai-insights">
+
+        <h2>📊 Complaint Priority Analysis</h2>
+
+        <div style="width: 100%; max-width: 600px; margin: auto;">
+            <canvas id="priorityChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- AI Insights -->
+
+    <div class="ai-insights">
+
+        <h2>🤖 AI Insights</h2>
+
+        <!-- Hidden Problems -->
+
+        <div class="insight-card">
+
+            <h3>🔍 Hidden Problems Detected</h3>
+
+            {% for problem in hidden_problems %}
+
+                <p>{{ problem['category'] }}</p>
+
+                <span>
+                    {{ problem['total'] }} complaints reported in this category.
+                </span>
+
+            {% else %}
+
+                <p>No common problems detected yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- AI Recommendations -->
+
+        <div class="insight-card">
+
+            <h3>🤖 AI-Based Recommendations</h3>
+
+            {% for item in ai_recommendations %}
+
+                <p><b>{{ item['category'] }}</b></p>
+
+                <span>
+                    {{ item['total'] }} complaints detected.
+                </span>
+
+                <p>💡 Suggested Solution:</p>
+
+                <p>{{ item['solution'] }}</p>
+
+                <hr>
+
+            {% else %}
+
+                <p>No recommendations available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Most Reported Category -->
+
+        <div class="insight-card">
+
+            <h3>Most Reported Category</h3>
+
+            <p>{{ most_reported_category }}</p>
+
+            <span>
+                Category with the highest number of student complaints.
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Student Complaints Table -->
+
+    <h2>Student Complaints</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Category</th>
+                <th>Complaint</th>
+                <th>Priority</th>
+                <th>Status</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for complaint in complaints %}
+
+            <tr>
+
+                <td>{{ complaint['id'] }}</td>
+
+                <td>{{ complaint['name'] }}</td>
+
+                <td>{{ complaint['category'] }}</td>
+
+                <td>{{ complaint['complaint'] }}</td>
+
+                <td>{{ complaint['priority'] }}</td>
+
+                <td>
+
+                    <form action="/update_status/{{ complaint['id'] }}" method="POST">
+
+                        <select name="status" onchange="this.form.submit()">
+
+                            <option value="Pending"
+                            {% if complaint['status'] == 'Pending' %}selected{% endif %}>
+                                Pending
+                            </option>
+
+                            <option value="In Progress"
+                            {% if complaint['status'] == 'In Progress' %}selected{% endif %}>
+                                In Progress
+                            </option>
+
+                            <option value="Resolved"
+                            {% if complaint['status'] == 'Resolved' %}selected{% endif %}>
+                                Resolved
+                            </option>
+
+                        </select>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="6">No complaints available.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- Priority Chart Script -->
+
+<script>
+
+    const priorityData = {{ priority_data | tojson }};
+
+    const ctx = document.getElementById('priorityChart');
+
+    new Chart(ctx, {
+
+        type: 'pie',
+
+        data: {
+
+            labels: ['High', 'Medium', 'Low'],
+
+            datasets: [{
+
+                label: 'Complaints',
+
+                data: [
+                    priorityData.High,
+                    priorityData.Medium,
+                    priorityData.Low
+                ]
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+                    position: 'bottom'
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+```
+
+</body>
+
+</html>
